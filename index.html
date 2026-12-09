@@ -1,0 +1,854 @@
+```html
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আইএবি গারুড়িয়া - সত্য ও ন্যায়ের নির্ভীক কণ্ঠস্বর</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri & Noto Serif Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', 'sans-serif'],
+                        serif: ['"Noto Serif Bengali"', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            950: '#022c22',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-700 selection:text-white">
+
+    <!-- Top Utility Bar -->
+    <div class="bg-brand-950 text-brand-100 text-xs sm:text-sm py-2 px-4 border-b border-brand-800">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-3">
+                <span id="live-date" class="flex items-center gap-1.5 font-medium">
+                    <i class="fa-regular fa-calendar-days text-amber-400"></i>
+                    <span>৯ ডিসেম্বর ২০২৬</span>
+                </span>
+                <span class="hidden md:inline text-brand-600">|</span>
+                <span class="hidden md:inline text-brand-200"><i class="fa-solid fa-location-dot text-amber-400 mr-1"></i>গারুড়িয়া, বাকেরগঞ্জ, বরিশাল</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <!-- Greeting Photocard Quick Trigger -->
+                <button onclick="openGreetingModal()" class="bg-brand-800 hover:bg-brand-700 text-amber-300 border border-brand-600 font-bold px-3 py-1 rounded-full transition flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-sun"></i>
+                    <span>শুভেচ্ছা কার্ড</span>
+                </button>
+                <button id="auth-btn" onclick="openAuthModal()" class="bg-amber-500 hover:bg-amber-600 text-brand-950 font-bold px-3 py-1 rounded-full transition flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span>প্রতিনিধি / অ্যাডমিন লগইন</span>
+                </button>
+                <button id="dashboard-btn" onclick="openDashboard()" class="hidden bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-3 py-1 rounded-full transition flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span id="dash-btn-text">ড্যাশবোর্ড</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header & Brand Masthead -->
+    <header class="bg-white shadow-sm border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 py-4 sm:py-6 flex flex-col md:flex-row justify-between items-center gap-4">
+            <!-- Brand Identity -->
+            <div class="flex items-center gap-3.5 text-center md:text-left">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-brand-800 to-brand-950 rounded-2xl flex items-center justify-center text-white shadow-md border-2 border-amber-400 shrink-0">
+                    <i class="fa-solid fa-mosque text-2xl sm:text-3xl text-amber-400"></i>
+                </div>
+                <div>
+                    <h1 class="font-serif text-3xl sm:text-4xl font-extrabold text-brand-900 tracking-tight">
+                        আইএবি <span class="text-amber-600">গারুড়িয়া</span>
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">সত্য, ন্যায় ও ইসলামী মূল্যবোধের নির্ভীক মুখপত্র</p>
+                </div>
+            </div>
+
+            <!-- Search & Quick Action -->
+            <div class="w-full md:w-auto flex items-center gap-2">
+                <div class="relative w-full md:w-72">
+                    <input type="text" id="search-input" onkeyup="handleSearch()" placeholder="সংবাদ খুঁজুন..." 
+                        class="w-full pl-10 pr-4 py-2 bg-slate-100 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-600 focus:bg-white transition">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-2.5 text-slate-400"></i>
+                </div>
+                <button onclick="scrollToWidget()" class="bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-200 px-3 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition" title="নামাজ ও ইফতারের সময়সূচি">
+                    <i class="fa-solid fa-clock text-brand-600"></i> <span class="hidden sm:inline">সময়সূচি</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Category Navigation Bar -->
+        <nav class="bg-brand-800 text-white sticky top-0 z-30 shadow">
+            <div class="max-w-7xl mx-auto px-4 overflow-x-auto">
+                <ul id="category-nav" class="flex items-center space-x-1 sm:space-x-2 py-2 text-sm sm:text-base font-medium whitespace-nowrap">
+                    <!-- Categories injected via JS -->
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breaking News Ticker -->
+    <div class="bg-amber-50 border-b border-amber-200 py-2 px-4">
+        <div class="max-w-7xl mx-auto flex items-center gap-3 overflow-hidden">
+            <span class="bg-red-600 text-white text-xs sm:text-sm font-bold px-3 py-1 rounded-lg uppercase tracking-wider shrink-0 flex items-center gap-1.5 shadow-xs">
+                <span class="w-2 h-2 bg-white rounded-full animate-ping"></span> ব্রেকিং নিউজ
+            </span>
+            <marquee id="breaking-news-text" class="text-sm sm:text-base font-semibold text-slate-800" behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();">
+                গারুড়িয়া ইউনিয়নের সার্বিক উন্নয়নে ওলামায়ে কেরাম ও যুবসমাজের ঐক্যবদ্ধ ভূমিকা রাখার আহ্বান • পবিত্র রমজানের পবিত্রতা রক্ষায় বিশেষ কর্মসূচি ঘোষণা।
+            </marquee>
+        </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <main class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left & Center News Feed (8 Columns on Desktop) -->
+        <div class="lg:col-span-8 space-y-6">
+            
+            <!-- Section Header -->
+            <div class="flex items-center justify-between border-b-2 border-brand-800 pb-2">
+                <h2 id="current-category-title" class="font-serif text-xl sm:text-2xl font-bold text-brand-900 flex items-center gap-2">
+                    <span class="w-3 h-3 bg-amber-500 rounded-sm inline-block"></span>
+                    <span>সর্বশেষ সংবাদ</span>
+                </h2>
+                <div class="flex items-center gap-2">
+                    <span id="cloud-sync-badge" class="text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full flex items-center gap-1">
+                        <span class="w-2 h-2 bg-emerald-500 rounded-full"></span> অনলাইন সিঙ্ক সক্রিয়
+                    </span>
+                    <span id="news-count" class="text-xs font-semibold bg-brand-100 text-brand-800 px-2.5 py-1 rounded-full">মোট সংবাদ: ৩</span>
+                </div>
+            </div>
+
+            <!-- Featured Lead News -->
+            <div id="lead-news-container"></div>
+
+            <!-- Regular News Grid -->
+            <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </div>
+
+        <!-- Right Sidebar: Greeting Card Banner, Prayer Times, Sehri/Iftar & Calendar (4 Columns on Desktop) -->
+        <aside id="islamic-sidebar" class="lg:col-span-4 space-y-6">
+            
+            <!-- Greeting Photocard Promo Card -->
+            <div class="bg-gradient-to-r from-amber-500 via-amber-600 to-orange-600 text-white rounded-2xl p-5 shadow-md border border-amber-400">
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider bg-black/20 px-2.5 py-0.5 rounded-full">ফটোকার্ড স্টুডিও</span>
+                        <h3 class="font-serif text-lg font-extrabold mt-1.5">শুভ সকাল, বিকাল ও রাত কার্ড</h3>
+                        <p class="text-xs text-amber-100 mt-1">আইএবি গারুড়িয়ার লোগোসহ সুন্দর শুভেচ্ছা ফটোকার্ড তৈরি ও ডাউনলোড করুন।</p>
+                    </div>
+                    <div class="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center shrink-0 text-2xl">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                </div>
+                <button onclick="openGreetingModal()" class="mt-4 w-full bg-brand-950 hover:bg-brand-900 text-amber-300 font-bold py-2.5 px-4 rounded-xl text-sm shadow transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-image"></i> শুভেচ্ছা ফটোকার্ড তৈরি করুন
+                </button>
+            </div>
+
+            <!-- Sehri & Iftar Card -->
+            <div class="bg-gradient-to-br from-brand-900 via-brand-800 to-emerald-950 text-white rounded-2xl p-5 shadow-md border border-brand-700">
+                <div class="flex items-center justify-between border-b border-brand-700/70 pb-3 mb-4">
+                    <h3 class="font-serif text-lg font-bold flex items-center gap-2 text-amber-300">
+                        <i class="fa-solid fa-moon"></i> সেহরি ও ইফতারের সময়সূচি
+                    </h3>
+                    <span class="text-xs bg-brand-950/60 px-2.5 py-1 rounded-full text-brand-200">বরিশাল অঞ্চল</span>
+                </div>
+                <div class="grid grid-cols-2 gap-3 text-center">
+                    <div class="bg-white/10 backdrop-blur-xs rounded-xl p-3 border border-white/15">
+                        <p class="text-xs text-brand-200 mb-1">সেহরির শেষ সময়</p>
+                        <p id="sehri-time-display" class="text-xl sm:text-2xl font-bold text-amber-300">ভোর ০৪:৪৮</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-xs rounded-xl p-3 border border-white/15">
+                        <p class="text-xs text-brand-200 mb-1">ইফতারের সময়</p>
+                        <p id="iftar-time-display" class="text-xl sm:text-2xl font-bold text-emerald-300">সন্ধ্যা ০৫:১৭</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 Waqt Prayer Times Card -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
+                    <h3 class="font-serif text-lg font-bold text-brand-900 flex items-center gap-2">
+                        <i class="fa-solid fa-mosque text-brand-700"></i> পাঁচ ওয়াক্ত নামাজের সময়সূচি
+                    </h3>
+                    <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">আজকের ওয়াক্ত</span>
+                </div>
+                <ul id="prayer-times-list" class="divide-y divide-slate-100 text-sm">
+                    <!-- Injected via JS -->
+                </ul>
+            </div>
+
+            <!-- Interactive Monthly Calendar Widget -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-serif text-lg font-bold text-brand-900 flex items-center gap-2">
+                        <i class="fa-regular fa-calendar text-amber-600"></i> ক্যালেন্ডার
+                    </h3>
+                    <div class="flex items-center gap-1">
+                        <button onclick="changeMonth(-1)" class="p-1.5 hover:bg-slate-100 rounded-lg text-slate-600"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+                        <span id="calendar-month-year" class="text-sm font-bold text-slate-700 px-2">ডিসেম্বর ২০২৬</span>
+                        <button onclick="changeMonth(1)" class="p-1.5 hover:bg-slate-100 rounded-lg text-slate-600"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-7 gap-1 text-center text-xs font-bold text-slate-400 mb-2">
+                    <div class="text-red-500">রবি</div>
+                    <div>সোম</div>
+                    <div>মঙ্গল</div>
+                    <div>বুধ</div>
+                    <div>বৃহঃ</div>
+                    <div class="text-emerald-700">শুক্র</div>
+                    <div>শনি</div>
+                </div>
+                <div id="calendar-days" class="grid grid-cols-7 gap-1 text-center text-xs sm:text-sm">
+                    <!-- Days injected via JS -->
+                </div>
+            </div>
+
+        </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-950 text-brand-200 mt-12 border-t-4 border-amber-500">
+        <div class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+            <div>
+                <h4 class="font-serif text-xl font-bold text-white mb-2">আইএবি গারুড়িয়া</h4>
+                <p class="text-brand-300 leading-relaxed">গারুড়িয়া ইউনিয়ন ও দেশ-বিদেশের সর্বশেষ সংবাদ, ইসলামী জীবনব্যবস্থা এবং সমাজ সংস্কারমূলক প্রতিবেদন সবার আগে পেতে আমাদের সাথেই থাকুন।</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-2">সম্পাদকীয় কার্যালয়</h4>
+                <p class="text-brand-300"><i class="fa-solid fa-location-dot text-amber-400 mr-1.5"></i> গারুড়িয়া বাজার, বাকেরগঞ্জ, বরিশাল।</p>
+                <p class="text-brand-300 mt-1"><i class="fa-solid fa-envelope text-amber-400 mr-1.5"></i> news@iabgaruria.com</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-2">দ্রুত লিংক</h4>
+                <div class="flex flex-wrap gap-2 mt-2">
+                    <button onclick="filterCategory('সর্বশেষ')" class="bg-brand-900 hover:bg-brand-800 px-3 py-1 rounded-lg text-xs">সর্বশেষ</button>
+                    <button onclick="filterCategory('গারুড়িয়া সংবাদ')" class="bg-brand-900 hover:bg-brand-800 px-3 py-1 rounded-lg text-xs">গারুড়িয়া সংবাদ</button>
+                    <button onclick="openGreetingModal()" class="bg-brand-900 hover:bg-brand-800 px-3 py-1 rounded-lg text-xs">শুভেচ্ছা কার্ড</button>
+                    <button onclick="openAuthModal()" class="bg-amber-600/20 text-amber-300 border border-amber-500/30 px-3 py-1 rounded-lg text-xs">প্রতিনিধি লগইন</button>
+                </div>
+            </div>
+        </div>
+        <div class="bg-black/30 text-center py-3 text-xs text-brand-400">
+            © ২০২৬ আইএবি গারুড়িয়া (IAB Garuria) - সর্বস্বত্ব সংরক্ষিত।
+        </div>
+    </footer>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- 1. Full News Reader Modal -->
+    <div id="news-reader-modal" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+            <button onclick="closeModal('news-reader-modal')" class="sticky top-4 float-right mr-4 mt-4 bg-slate-100 hover:bg-red-100 text-slate-700 hover:text-red-600 w-9 h-9 rounded-full flex items-center justify-center font-bold shadow">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="reader-content" class="p-6 sm:p-8"></div>
+        </div>
+    </div>
+
+    <!-- 2. News Photocard Generator Modal -->
+    <div id="photocard-modal" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl">
+            <div class="flex justify-between items-center border-b border-slate-200 pb-3 mb-4">
+                <h3 class="font-serif text-lg font-bold text-brand-900 flex items-center gap-2">
+                    <i class="fa-solid fa-image text-amber-600"></i> আইএবি গারুড়িয়া সংবাদ ফটোকার্ড
+                </h3>
+                <button onclick="closeModal('photocard-modal')" class="text-slate-500 hover:text-red-600 text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="flex justify-center bg-slate-100 p-3 rounded-xl border border-slate-200">
+                <canvas id="photocard-canvas" class="max-w-full h-auto rounded-lg shadow-md"></canvas>
+            </div>
+            <div class="mt-4 flex justify-end gap-2">
+                <button onclick="closeModal('photocard-modal')" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-semibold">বন্ধ করুন</button>
+                <button onclick="downloadPhotocard()" class="px-5 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold flex items-center gap-2 shadow">
+                    <i class="fa-solid fa-download"></i> ফটোকার্ড ডাউনলোড করুন
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Greeting Photocard Generator Modal (শুভ সকাল, বিকাল, রাত) -->
+    <div id="greeting-modal" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-2xl">
+            <div class="flex justify-between items-center border-b border-slate-200 pb-3 mb-4">
+                <h3 class="font-serif text-xl font-bold text-brand-900 flex items-center gap-2">
+                    <i class="fa-solid fa-sun text-amber-500"></i> শুভেচ্ছা ফটোকার্ড জেনারেটর (শুভ সকাল / বিকাল / রাত)
+                </h3>
+                <button onclick="closeModal('greeting-modal')" class="text-slate-500 hover:text-red-600 text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Controls -->
+                <div class="lg:col-span-5 space-y-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">শুভেচ্ছার ধরন বেছে নিন:</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="selectGreetingPreset('শুভ সকাল', 'ভোরের স্নিগ্ধ আলোয় আপনার দিনটি হোক বরকতময় ও আনন্দময়।', 'morning')" class="greeting-preset-btn bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-sun text-amber-600"></i> শুভ সকাল
+                            </button>
+                            <button type="button" onclick="selectGreetingPreset('শুভ দুপুর', 'দুপুরের কর্মব্যস্ততায় মহান আল্লাহ আপনার কাজে বরকত দান করুন।', 'noon')" class="greeting-preset-btn bg-sky-100 hover:bg-sky-200 text-sky-950 border border-sky-300 py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-cloud-sun text-sky-600"></i> শুভ দুপুর
+                            </button>
+                            <button type="button" onclick="selectGreetingPreset('শুভ বিকাল', 'পড়ন্ত বিকালের মিষ্টি রোদে আপনার মন থাকুক প্রশান্ত ও সজীব।', 'afternoon')" class="greeting-preset-btn bg-orange-100 hover:bg-orange-200 text-orange-950 border border-orange-300 py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-mountain-sun text-orange-600"></i> শুভ বিকাল
+                            </button>
+                            <button type="button" onclick="selectGreetingPreset('শুভ সন্ধ্যা', 'সন্ধ্যার প্রশান্তিতে আপনার পরিবারে নেমে আসুক সুখ ও শান্তি।', 'evening')" class="greeting-preset-btn bg-purple-100 hover:bg-purple-200 text-purple-950 border border-purple-300 py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-star-and-crescent text-purple-600"></i> শুভ সন্ধ্যা
+                            </button>
+                            <button type="button" onclick="selectGreetingPreset('শুভ রাত্রি', 'আল্লাহর রহমতে আপনার রাতটি হোক নিরাপদ ও প্রশান্তিময়। ফি আমানিল্লাহ।', 'night')" class="col-span-2 greeting-preset-btn bg-indigo-900 hover:bg-indigo-800 text-white py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-moon text-amber-300"></i> শুভ রাত্রি
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">মূল শিরোনাম (যেমন: শুভ সকাল / শুভ রাত্রি)</label>
+                        <input type="text" id="greeting-title-input" value="শুভ সকাল" oninput="renderGreetingCanvas()" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-bold focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">শুভেচ্ছা বাণী / দোয়া</label>
+                        <textarea id="greeting-message-input" rows="3" oninput="renderGreetingCanvas()" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-600 focus:outline-none">ভোরের স্নিগ্ধ আলোয় আপনার দিনটি হোক বরকতময় ও আনন্দময়। আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ।</textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">নিজস্ব ছবি যুক্ত করুন (ঐচ্ছিক)</label>
+                        <label for="greeting-image-file" class="flex items-center justify-center gap-2 p-2.5 border-2 border-dashed border-brand-300 rounded-xl bg-white hover:bg-brand-50 cursor-pointer text-xs font-bold text-brand-800">
+                            <i class="fa-solid fa-image"></i> গ্যালারি থেকে ছবি বাছাই করুন
+                            <input type="file" id="greeting-image-file" accept="image/*" onchange="handleGreetingImageUpload(event)" class="hidden">
+                        </label>
+                    </div>
+
+                    <button type="button" onclick="downloadGreetingCard()" class="w-full bg-brand-800 hover:bg-brand-900 text-white font-bold py-2.5 px-4 rounded-xl text-sm shadow flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-download"></i> শুভেচ্ছা ফটোকার্ড ডাউনলোড করুন
+                    </button>
+                </div>
+
+                <!-- Live Preview Canvas -->
+                <div class="lg:col-span-7 flex flex-col items-center bg-slate-100 p-4 rounded-xl border border-slate-200">
+                    <span class="text-xs font-bold text-slate-500 mb-2">লাইভ ফটোকার্ড প্রিভিউ</span>
+                    <canvas id="greeting-canvas" class="max-w-full h-auto rounded-xl shadow-lg border border-slate-300"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Login Modal (Admin & Reporters) -->
+    <div id="auth-modal" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex justify-between items-center border-b border-slate-200 pb-3 mb-4">
+                <h3 class="font-serif text-xl font-bold text-brand-900">অ্যাডমিন ও প্রতিনিধি লগইন</h3>
+                <button onclick="closeModal('auth-modal')" class="text-slate-400 hover:text-red-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">ইউজার আইডি (Username)</label>
+                    <input type="text" id="login-username" required placeholder="ইউজার আইডি লিখুন" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">পাসওয়ার্ড (Password)</label>
+                    <input type="password" id="login-password" required placeholder="পাসওয়ার্ড লিখুন" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                </div>
+                <button type="submit" class="w-full bg-brand-800 hover:bg-brand-900 text-white font-bold py-2.5 rounded-xl transition shadow">
+                    লগইন করুন
+                </button>
+            </form>
+            <!-- Quick Access Info -->
+            <div class="mt-4 p-3 bg-brand-50 border border-brand-200 rounded-xl text-xs text-slate-700 space-y-2">
+                <p class="font-bold text-brand-900"><i class="fa-solid fa-key mr-1 text-amber-600"></i> লগইন নির্দেশিকা:</p>
+                <p class="text-slate-600">প্রধান অ্যাডমিন কর্তৃক তৈরি করা ইউজার আইডি ও পাসওয়ার্ড দিয়ে প্রতিনিধিরা লগইন করে সংবাদ পোস্ট করতে পারবেন।</p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                    <button type="button" onclick="fillCredentials('admin', 'admin123')" class="bg-brand-800 text-white px-2.5 py-1 rounded-lg text-[11px] font-semibold hover:bg-brand-900">
+                        অ্যাডমিন ডেমো (admin)
+                    </button>
+                    <button type="button" onclick="fillCredentials('reporter1', '1234')" class="bg-white border border-brand-300 text-brand-900 px-2.5 py-1 rounded-lg text-[11px] font-semibold hover:bg-brand-100">
+                        প্রতিনিধি ডেমো (reporter1)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Role-Based Control Dashboard Modal (Admin & Reporter) -->
+    <div id="dashboard-modal" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl">
+            <!-- Dashboard Header -->
+            <div class="bg-brand-900 text-white p-5 flex flex-wrap justify-between items-center gap-3 sticky top-0 z-10">
+                <div>
+                    <h3 class="font-serif text-xl font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-amber-400"></i>
+                        <span id="dash-user-title">কন্ট্রোল প্যানেল</span>
+                    </h3>
+                    <p id="dash-user-role" class="text-xs text-brand-200 mt-0.5">ভূমিকা: সুপার অ্যাডমিন</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="handleLogout()" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
+                        <i class="fa-solid fa-right-from-bracket"></i> লগআউট
+                    </button>
+                    <button onclick="closeModal('dashboard-modal')" class="bg-white/15 hover:bg-white/25 text-white w-8 h-8 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dashboard Navigation Tabs -->
+            <div class="flex border-b border-slate-200 bg-slate-50 px-4 pt-2 gap-2 overflow-x-auto">
+                <button onclick="switchDashTab('post-news')" id="tab-post-news" class="dash-tab px-4 py-2 text-sm font-bold rounded-t-lg bg-white text-brand-800 border-t-2 border-brand-700">
+                    <i class="fa-solid fa-pen-to-square mr-1"></i> নতুন নিউজ পোস্ট
+                </button>
+                <button onclick="switchDashTab('manage-news')" id="tab-manage-news" class="dash-tab px-4 py-2 text-sm font-bold rounded-t-lg text-slate-600 hover:text-brand-800">
+                    <i class="fa-solid fa-newspaper mr-1"></i> সংবাদ তালিকা
+                </button>
+                <button onclick="switchDashTab('manage-schedule')" id="tab-manage-schedule" class="dash-tab admin-only px-4 py-2 text-sm font-bold rounded-t-lg text-slate-600 hover:text-brand-800">
+                    <i class="fa-solid fa-clock mr-1"></i> নামাজ ও ইফতার সময়
+                </button>
+                <button onclick="switchDashTab('manage-reporters')" id="tab-manage-reporters" class="dash-tab admin-only px-4 py-2 text-sm font-bold rounded-t-lg text-slate-600 hover:text-brand-800">
+                    <i class="fa-solid fa-users-gear mr-1"></i> প্রতিনিধি অ্যাকাউন্ট ও সেটিংস
+                </button>
+            </div>
+
+            <!-- Dashboard Tab Contents -->
+            <div class="p-6">
+                
+                <!-- Tab 1: Post New News (Both Admin & Reporter) -->
+                <div id="panel-post-news" class="dash-panel">
+                    <div id="edit-mode-banner" class="hidden mb-4 p-3 bg-blue-50 border border-blue-200 rounded-xl flex items-center justify-between">
+                        <span class="text-xs sm:text-sm font-bold text-blue-900 flex items-center gap-2">
+                            <i class="fa-solid fa-pen-to-square text-blue-600"></i> আপনি এখন একটি সংবাদ এডিট (সম্পাদনা) করছেন
+                        </span>
+                        <button type="button" onclick="cancelEditNews()" class="text-xs bg-white hover:bg-red-50 text-red-600 border border-red-200 px-3 py-1 rounded-lg font-bold">
+                            এডিট বাতিল করুন
+                        </button>
+                    </div>
+                    <form onsubmit="submitNewsPost(event)" class="space-y-4">
+                        <input type="hidden" id="edit-news-id" value="">
+                        <!-- ১. শিরোনাম ও বিভাগ -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-bold text-slate-700 mb-1">সংবাদের শিরোনাম *</label>
+                                <input type="text" id="post-title" required placeholder="সংবাদের আকর্ষণীয় শিরোনাম লিখুন..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-1">বিভাগ (ক্যাটাগরি) *</label>
+                                <select id="post-category" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-600 focus:outline-none bg-white">
+                                    <option value="গারুড়িয়া সংবাদ">গারুড়িয়া সংবাদ</option>
+                                    <option value="ইসলামিক">ইসলামিক</option>
+                                    <option value="জাতীয়">জাতীয়</option>
+                                    <option value="রাজনীতি">রাজনীতি</option>
+                                    <option value="শিক্ষা ও সমাজ">শিক্ষা ও সমাজ</option>
+                                    <option value="খেলাধুলা">খেলাধুলা</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- ২. প্রতিনিধির নাম -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1">প্রতিনিধির নাম *</label>
+                            <input type="text" id="post-author" required placeholder="প্রতিনিধির নাম লিখুন..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                        </div>
+
+                        <!-- ৩. গ্যালারি থেকে ছবি আপলোড -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1">গ্যালারি থেকে ছবি আপলোড (অথবা ছবির লিংক)</label>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <label for="post-image-file" class="flex flex-col items-center justify-center p-4 border-2 border-dashed border-brand-300 rounded-xl bg-brand-50/50 hover:bg-brand-50 cursor-pointer transition text-center">
+                                    <i class="fa-solid fa-cloud-arrow-up text-2xl text-brand-700 mb-1"></i>
+                                    <span class="text-xs sm:text-sm font-bold text-brand-900">গ্যালারি থেকে ছবি বাছাই করুন</span>
+                                    <span id="selected-file-name" class="text-[11px] text-slate-500 mt-0.5">JPG, PNG বা WEBP ছবি সাপোর্ট করে</span>
+                                    <input type="file" id="post-image-file" accept="image/*" onchange="handleImageFileSelect(event)" class="hidden">
+                                </label>
+                                <div class="flex flex-col justify-center">
+                                    <label class="text-xs font-semibold text-slate-500 mb-1">অথবা ছবির লিংক (URL) দিন:</label>
+                                    <input type="url" id="post-image" oninput="handleImageUrlInput(this.value)" placeholder="https://example.com/image.jpg" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-600 focus:outline-none text-sm">
+                                </div>
+                            </div>
+                            <!-- Live Image Preview -->
+                            <div id="image-preview-container" class="hidden mt-3 relative inline-block">
+                                <img id="image-preview-img" src="" alt="Preview" class="h-32 w-auto rounded-xl border border-slate-300 object-cover shadow-xs">
+                                <button type="button" onclick="clearSelectedImage()" class="absolute -top-2 -right-2 bg-red-600 text-white w-6 h-6 rounded-full text-xs flex items-center justify-center shadow hover:bg-red-700" title="ছবি সরান">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- ৪. বিস্তারিত সংবাদ -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1">বিস্তারিত সংবাদ *</label>
+                            <textarea id="post-content" rows="5" required placeholder="সংবাদের বিস্তারিত বিবরণ লিখুন..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-600 focus:outline-none"></textarea>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                            <span id="post-status-hint" class="text-xs text-emerald-700 font-semibold">
+                                <i class="fa-solid fa-cloud-check mr-1"></i> পোস্ট করলে সরাসরি ক্লাউডে সেভ হবে
+                            </span>
+                            <div class="flex items-center gap-2">
+                                <button type="button" id="last-post-photocard-btn" onclick="openLastPostPhotocard()" class="hidden bg-amber-600 hover:bg-amber-700 text-white font-bold px-4 py-2.5 rounded-xl shadow flex items-center gap-2 text-sm">
+                                    <i class="fa-solid fa-camera-retro"></i> ফটোকার্ড জেনারেট করুন
+                                </button>
+                                <button type="submit" id="submit-news-btn" class="bg-brand-800 hover:bg-brand-900 text-white font-bold px-6 py-2.5 rounded-xl shadow flex items-center gap-2 text-sm">
+                                    <i class="fa-solid fa-paper-plane"></i> সংবাদ প্রকাশ করুন
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Tab 2: Manage & Edit News -->
+                <div id="panel-manage-news" class="dash-panel hidden space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <p class="text-sm text-slate-600">সকল প্রকাশিত সংবাদের তালিকা (যেকোনো সংবাদ এডিট বা ডিলিট করতে পারবেন):</p>
+                    </div>
+                    <div id="admin-news-list" class="space-y-3"></div>
+                </div>
+
+                <!-- Tab 3: Update Prayer, Sehri & Iftar Times (Admin Only) -->
+                <div id="panel-manage-schedule" class="dash-panel hidden">
+                    <form onsubmit="saveIslamicSettings(event)" class="space-y-4">
+                        <h4 class="font-bold text-brand-900 border-b pb-2">সেহরি ও ইফতারের সময় আপডেট করুন</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">সেহরির শেষ সময়</label>
+                                <input type="text" id="edit-sehri" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">ইফতারের সময়</label>
+                                <input type="text" id="edit-iftar" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-brand-900 border-b pb-2 pt-2">পাঁচ ওয়াক্ত নামাজের সময়সূচি</h4>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">ফজর</label>
+                                <input type="text" id="edit-fajr" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">যোহর</label>
+                                <input type="text" id="edit-dhuhr" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">আসর</label>
+                                <input type="text" id="edit-asr" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">মাগরিব</label>
+                                <input type="text" id="edit-maghrib" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">এশা</label>
+                                <input type="text" id="edit-isha" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">জুমা</label>
+                                <input type="text" id="edit-jummah" class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                            </div>
+                        </div>
+                        <button type="submit" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-5 py-2 rounded-xl shadow">
+                            সময়সূচি সেভ করুন
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Tab 4: Reporters Account Creation & Site Settings (Admin Only) -->
+                <div id="panel-manage-reporters" class="dash-panel hidden space-y-6">
+                    <!-- Breaking News Control -->
+                    <div class="bg-amber-50 p-4 rounded-xl border border-amber-200">
+                        <label class="block text-sm font-bold text-amber-950 mb-1">ব্রেকিং নিউজ স্ক্রল পরিবর্তন করুন</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="edit-breaking-news" class="w-full px-3 py-2 border border-amber-300 rounded-xl bg-white text-sm">
+                            <button onclick="updateBreakingNews()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-4 py-2 rounded-xl text-sm shrink-0">আপডেট</button>
+                        </div>
+                    </div>
+
+                    <!-- Create New Reporter Account -->
+                    <div class="bg-brand-50/70 p-4 rounded-xl border border-brand-200">
+                        <h4 class="font-bold text-brand-950 mb-1 flex items-center gap-2">
+                            <i class="fa-solid fa-user-plus text-brand-700"></i> নতুন প্রতিনিধি অ্যাকাউন্ট তৈরি করুন
+                        </h4>
+                        <p class="text-xs text-slate-600 mb-3">এখান থেকে প্রতিনিধির নাম, ইউজার আইডি ও পাসওয়ার্ড তৈরি করে দিলে উক্ত প্রতিনিধি লগইন করে নিউজ পোস্ট করতে পারবেন।</p>
+                        <form onsubmit="addNewReporter(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+                            <input type="text" id="rep-name" required placeholder="প্রতিনিধির পূর্ণ নাম" class="px-3 py-2 border border-slate-300 rounded-xl text-sm bg-white">
+                            <input type="text" id="rep-user" required placeholder="ইউজার আইডি (যেমন: kamal01)" class="px-3 py-2 border border-slate-300 rounded-xl text-sm bg-white">
+                            <input type="text" id="rep-pass" required placeholder="পাসওয়ার্ড দিন" class="px-3 py-2 border border-slate-300 rounded-xl text-sm bg-white">
+                            <button type="submit" class="bg-brand-800 hover:bg-brand-900 text-white font-bold py-2 px-4 rounded-xl text-sm shadow">
+                                অ্যাকাউন্ট তৈরি করুন
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Active Reporters List -->
+                    <div>
+                        <h4 class="font-bold text-brand-900 mb-2">নিবন্ধিত প্রতিনিধি অ্যাকাউন্ট তালিকা</h4>
+                        <div id="reporters-list" class="space-y-2"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Notification Toast -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl flex items-center gap-3 text-sm font-medium">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+        <span id="toast-message">সফল হয়েছে!</span>
+    </div>
+
+    <!-- JavaScript Application Logic with Cloud Sync -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, getDocs, addDoc, updateDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Your web app's Firebase configuration
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'iab-garuria-65798';
+        const firebaseConfig = {
+            apiKey: "AIzaSyCHt0AqcFn8Y90TEKmD1TdixE368uT-7J4",
+            authDomain: "iab-garuria-65798.firebaseapp.com",
+            projectId: "iab-garuria-65798",
+            storageBucket: "iab-garuria-65798.firebasestorage.app",
+            messagingSenderId: "322456326460",
+            appId: "1:322456326460:web:33faae693c91c23d1a4e39",
+            measurementId: "G-5JVX9QSWSQ"
+        };
+
+        // Initialize Firebase & Analytics
+        const app = initializeApp(firebaseConfig);
+        let analytics = null;
+        try {
+            if (typeof window !== 'undefined') {
+                analytics = getAnalytics(app);
+            }
+        } catch (analyticsErr) {
+            console.warn("Analytics skipped:", analyticsErr);
+        }
+
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        let fbUser = null;
+
+        // ==================== INITIAL STATE & DATA ====================
+        const STORAGE_KEYS = {
+            NEWS: 'iab_garuria_news_v2',
+            USERS: 'iab_garuria_users_v2',
+            SCHEDULE: 'iab_garuria_schedule_v2'
+        };
+
+        const categories = ['সর্বশেষ', 'গারুড়িয়া সংবাদ', 'ইসলামিক', 'জাতীয়', 'রাজনীতি', 'শিক্ষা ও সমাজ', 'খেলাধুলা'];
+        let currentCategory = 'সর্বশেষ';
+        let currentUser = null;
+        let currentCalendarDate = new Date(2026, 11, 9);
+
+        const defaultUsers = [
+            { username: 'admin', password: 'admin123', name: 'প্রধান অ্যাডমিন (আইএবি গারুড়িয়া)', role: 'admin' },
+            { username: 'reporter1', password: '1234', name: 'মাওলানা আব্দুল্লাহ (গারুড়িয়া প্রতিনিধি)', role: 'reporter' },
+            { username: 'reporter2', password: '1234', name: 'মুহাম্মদ হাসান (বিশেষ প্রতিনিধি)', role: 'reporter' }
+        ];
+
+        const defaultIslamicSchedule = {
+            prayers: [
+                { name: 'ফজর', time: 'ভোর ০৫:১০', icon: 'fa-sun' },
+                { name: 'যোহর', time: 'দুপুর ১২:০৫', icon: 'fa-sun' },
+                { name: 'আসর', time: 'বিকাল ০৩:৪৫', icon: 'fa-cloud-sun' },
+                { name: 'মাগরিব', time: 'সন্ধ্যা ০৫:১৭', icon: 'fa-moon' },
+                { name: 'এশা', time: 'রাত ০৬:৪৫', icon: 'fa-star-and-crescent' },
+                { name: 'জুমা', time: 'দুপুর ০১:১৫', icon: 'fa-mosque' }
+            ],
+            sehri: 'ভোর ০৪:৪৮',
+            iftar: 'সন্ধ্যা ০৫:১৭',
+            breakingNews: 'গারুড়িয়া ইউনিয়নের সার্বিক উন্নয়নে ওলামায়ে কেরাম ও যুবসমাজের ঐক্যবদ্ধ ভূমিকা রাখার আহ্বান • পবিত্র রমজানের পবিত্রতা রক্ষায় বিশেষ কর্মসূচি ঘোষণা।'
+        };
+
+        const defaultNewsArticles = [
+            {
+                id: 'default-1',
+                title: 'গারুড়িয়া ইউনিয়নের রাস্তাঘাট সংস্কার ও জলবদ্ধতা নিরসনে বিশেষ উদ্যোগ গ্রহণ',
+                category: 'গারুড়িয়া সংবাদ',
+                author: 'প্রধান অ্যাডমিন (আইএবি গারুড়িয়া)',
+                date: '৯ ডিসেম্বর ২০২৬',
+                image: 'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=900&q=80',
+                content: 'বাকেরগঞ্জ উপজেলার গারুড়িয়া ইউনিয়নের সাধারণ মানুষের দীর্ঘদিনের ভোগান্তি লাঘবে প্রধান সড়কগুলো সংস্কারের কাজ শুরু হয়েছে। স্থানীয় গণ্যমান্য ব্যক্তিবর্গ ও ওলামায়ে কেরামের উপস্থিতিতে এ উন্নয়ন কার্যক্রমের উদ্বোধন করা হয়। এলাকাবাসী আশা করছেন, দ্রুততম সময়ের মধ্যে কাজ সম্পন্ন হলে যাতায়াত ব্যবস্থায় আমূল পরিবর্তন আসবে।',
+                status: 'approved',
+                createdAt: 1796800000000
+            },
+            {
+                id: 'default-2',
+                title: 'যুবসমাজকে নৈতিক অবক্ষয় থেকে রক্ষায় কুরআন ও সুন্নাহর শিক্ষার বিকল্প নেই',
+                category: 'ইসলামিক',
+                author: 'মাওলানা আব্দুল্লাহ (গারুড়িয়া প্রতিনিধি)',
+                date: '৯ ডিসেম্বর ২০২৬',
+                image: 'https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=900&q=80',
+                content: 'বর্তমান সময়ে প্রযুক্তির অপব্যবহার ও মাদকের ছোবল থেকে তরুণ প্রজন্মকে বাঁচাতে প্রতিটি মহল্লায় মক্তব ও ইসলামী পাঠাগার গড়ে তোলার আহ্বান জানিয়েছেন বিশিষ্ট ইসলামী চিন্তাবিদগণ। গতকাল গারুড়িয়া কেন্দ্রীয় জামে মসজিদ প্রাঙ্গণে অনুষ্ঠিত এক আলোচনা সভায় বক্তারা এ কথা বলেন।',
+                status: 'approved',
+                createdAt: 1796790000000
+            },
+            {
+                id: 'default-3',
+                title: 'শীতকালীন সবজির বাম্পার ফলনে হাসি ফুটেছে বরিশালের কৃষকদের মুখে',
+                category: 'জাতীয়',
+                author: 'মুহাম্মদ হাসান (বিশেষ প্রতিনিধি)',
+                date: '৮ ডিসেম্বর ২০২৬',
+                image: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=900&q=80',
+                content: 'অনুকূল আবহাওয়া ও সময়মতো সার-বীজ পাওয়ায় এবার দক্ষিণাঞ্চলে শীতকালীন শাকসবজির বাম্পার ফলন হয়েছে। বাজারদর ভালো থাকায় কৃষকরা আর্থিকভাবে লাভবান হচ্ছেন বলে জানিয়েছেন স্থানীয় কৃষি কর্মকর্তারা।',
+                status: 'approved',
+                createdAt: 1796780000000
+            }
+        ];
+
+        // Load persistent local backup immediately so data NEVER disappears on reload
+        function loadLocalBackup(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(fallback) && Array.isArray(parsed) && parsed.length > 0) return parsed;
+                    if (!Array.isArray(fallback) && parsed && typeof parsed === 'object') return parsed;
+                }
+            } catch (e) { console.warn("Local load error:", e); }
+            return fallback;
+        }
+
+        function saveLocalBackup() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.NEWS, JSON.stringify(newsArticles));
+                localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(usersDB));
+                localStorage.setItem(STORAGE_KEYS.SCHEDULE, JSON.stringify(islamicSchedule));
+            } catch (e) {
+                console.warn("Local save warning:", e);
+            }
+        }
+
+        let usersDB = loadLocalBackup(STORAGE_KEYS.USERS, [...defaultUsers]);
+        let islamicSchedule = loadLocalBackup(STORAGE_KEYS.SCHEDULE, JSON.parse(JSON.stringify(defaultIslamicSchedule)));
+        let newsArticles = loadLocalBackup(STORAGE_KEYS.NEWS, [...defaultNewsArticles]);
+        let uploadedImageDataUrl = '';
+        let lastCreatedPostId = null;
+        let initialSharedNewsHandled = false;
+
+        // Greeting Card State
+        let greetingTheme = 'morning';
+        let greetingCustomImage = null;
+
+        // Sync breaking news ticker with latest published news articles
+        function syncBreakingTickerWithNews(forceLatest = false) {
+            const approvedNews = newsArticles.filter(n => n.status === 'approved');
+            if (approvedNews.length === 0) return;
+
+            const latestTitles = approvedNews.slice(0, 4).map(n => n.title).join('  •  ');
+            const isDefaultOrEmpty =
+                !islamicSchedule.breakingNews ||
+                islamicSchedule.breakingNews === defaultIslamicSchedule.breakingNews;
+
+            if (forceLatest || isDefaultOrEmpty) {
+                islamicSchedule.breakingNews = latestTitles;
+                saveLocalBackup();
+            }
+
+            const tickerEl = document.getElementById('breaking-news-text');
+            if (tickerEl && islamicSchedule.breakingNews) {
+                tickerEl.textContent = islamicSchedule.breakingNews;
+            }
+        }
+
+        // ==================== INITIALIZATION & CLOUD SYNC ====================
+        async function initApp() {
+            updateBanglaDate();
+            renderCategories();
+            syncBreakingTickerWithNews(false);
+            renderIslamicWidgets();
+            renderCalendar();
+            renderNews();
+            checkUrlForSharedNews();
+// ... existing code ... -->
+                const merged = [...unsyncedLocals, ...cloudNews];
+                newsArticles = merged.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                saveLocalBackup();
+                syncBreakingTickerWithNews(false);
+                renderNews();
+                checkUrlForSharedNews();
+                if (currentUser) renderAdminNewsList();
+            }, (error) => {
+// ... existing code ... -->
+                const data = docSnap.data();
+                if (data.prayers) islamicSchedule.prayers = data.prayers;
+                if (data.sehri) islamicSchedule.sehri = data.sehri;
+                if (data.iftar) islamicSchedule.iftar = data.iftar;
+                if (data.breakingNews) {
+                    islamicSchedule.breakingNews = data.breakingNews;
+                }
+                saveLocalBackup();
+                syncBreakingTickerWithNews(false);
+                renderIslamicWidgets();
+            }, (error) => {
+// ... existing code ... -->
+                    newsArticles[existingIndex] = { ...existingNews, ...updatedFields };
+                    lastCreatedPostId = editId;
+                    syncBreakingTickerWithNews(true);
+                    saveLocalBackup();
+                    renderNews();
+                    renderAdminNewsList();
+
+                    if (db && !String(editId).startsWith('local-') && !String(editId).startsWith('default-')) {
+                        try {
+                            const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'news', String(editId));
+                            await updateDoc(docRef, updatedFields);
+                            const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'main');
+                            await setDoc(settingsDocRef, { breakingNews: islamicSchedule.breakingNews }, { merge: true });
+                        } catch (err) {
+                            console.warn("Cloud update skipped (saved locally):", err);
+                        }
+                    }
+// ... existing code ... -->
+            // 1. Save immediately in memory & persistent LocalStorage
+            newsArticles.unshift({ id: tempId, ...newArticle });
+            lastCreatedPostId = tempId;
+            syncBreakingTickerWithNews(true);
+            saveLocalBackup();
+
+            currentCategory = 'সর্বশেষ';
+            document.getElementById('search-input').value = '';
+            renderCategories();
+            renderNews();
+            renderAdminNewsList();
+
+            // 2. Also sync to Firebase Cloud Firestore
+            let syncedToCloud = false;
+            if (db) {
+                try {
+                    const newsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'news');
+                    const docRef = await addDoc(newsColRef, newArticle);
+                    // Replace tempId with real Firestore document ID
+                    const idx = newsArticles.findIndex(n => n.id === tempId);
+                    if (idx !== -1) {
+                        newsArticles[idx].id = docRef.id;
+                        saveLocalBackup();
+                        renderNews();
+                        renderAdminNewsList();
+                    }
+                    lastCreatedPostId = docRef.id;
+                    const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'main');
+                    await setDoc(settingsDocRef, { breakingNews: islamicSchedule.breakingNews }, { merge: true });
+                    syncedToCloud = true;
+                } catch (err) {
+// ... existing code ... -->
+```
